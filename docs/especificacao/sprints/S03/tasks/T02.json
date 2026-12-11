@@ -1,0 +1,38 @@
+{
+  "id": "S03-P02-T02",
+  "kind": "interface",
+  "instruction": "Criar página rota com Leaflet importado sob demanda, marcadores numerados por pickup/dropoff, linha real GeoJSON, km/duração estimados, aviso simulação/provedor indisponível, prioridade por item e reordenação manual com validação server. Incluir lista textual acessível de todas as paradas e reotimizar após alteração.",
+  "result": "Operador vê rota rodoviária calculada, entende próximo atendimento e pode ajustar sem violar restrições.",
+  "depends_on": [
+    "S03-P02-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/rotas.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/design.md",
+    "docs/especificacao/contratos/offline-e-operacao.md"
+  ],
+  "writes": [
+    "apps/web/src/routes/viagens/[id]/rota",
+    "apps/web/src/lib/map",
+    "apps/web/src/lib/components/route",
+    "apps/web/tests/e2e/rota.spec.ts"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e",
+    "pnpm build"
+  ],
+  "acceptance": [
+    "Mapa não é necessário na tela de login e carrega lazy.",
+    "Aviso claro quando roteiro não viável/sem Internet; nenhuma distância fake rotulada como real.",
+    "Editar prioridade ou ordem atualiza versão e lista; pickup-before-dropoff preservado."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

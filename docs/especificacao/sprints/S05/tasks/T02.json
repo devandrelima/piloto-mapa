@@ -1,0 +1,43 @@
+{
+  "id": "S05-P02-T02",
+  "kind": "interface",
+  "instruction": "Executar revisão completa visual/funcional: fluxo E2E login->viagem->pessoa+carga->rota->GPS simulado em Playwright->paradas->despesas->listagem, rede lenta, GPS negado, sem geocoder e sessão expirada. Corrigir problemas, medir cobertura >=80% global/alterada e métricas reais; documentar resultados verificados, não inventar números.",
+  "result": "Release piloto com testes, documentos de aceite e demonstração ponta a ponta reproduzível.",
+  "depends_on": [
+    "S05-P02-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/financeiro.md",
+    "docs/especificacao/memoria/navegacao.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/offline-e-operacao.md",
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/design.md",
+    "docs/especificacao/contratos/produto.md"
+  ],
+  "writes": [
+    "apps/web/tests/e2e",
+    "apps/api/tests",
+    "packages/optimizer/tests",
+    "docs/relatorio-de-aceite.md",
+    "apps/web/src/lib/components"
+  ],
+  "tests": [
+    "pnpm test",
+    "pnpm test:e2e",
+    "pnpm test:coverage",
+    "pnpm check",
+    "pnpm build"
+  ],
+  "acceptance": [
+    "E2E cobre sucesso e estados difíceis; integração não depende de localização real para testes.",
+    "Suíte completa/coverage real >=80%; falhas corrigidas ou bloqueio explicitamente documentado.",
+    "Revisão mobile 320/375/430 + desktop, acessibilidade e performance com evidências reais."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

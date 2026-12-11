@@ -1,0 +1,38 @@
+{
+  "id": "S02-P02-T01",
+  "kind": "interface",
+  "instruction": "Criar clientes frequentes e locais favoritos opcionais (nome, telefone opcional, pickup/dropoff), API com escopo por usuário e seleção para preencher item; permitir alterar endereço após preencher e criar itens sem cadastro de cliente.",
+  "result": "Cadastrar cliente opcional e reutilizar locais em nova viagem mantendo edição livre.",
+  "depends_on": [
+    "S02-P01-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/customers",
+    "apps/api/drizzle",
+    "packages/shared/src/customers",
+    "apps/web/src/routes/clientes",
+    "apps/web/src/lib/components/favorites"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm --filter @piloto/web test"
+  ],
+  "acceptance": [
+    "Sem cliente cadastrado, formulário de pessoa/carga permanece usável.",
+    "Escolher favorito preenche dados corretos; usuário pode sobrescrever local.",
+    "Não vazar favoritos entre usuários; consentimento e aviso de dados pessoais."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

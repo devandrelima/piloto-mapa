@@ -1,0 +1,42 @@
+{
+  "id": "S01-P02-T01",
+  "kind": "interface",
+  "instruction": "Criar tabelas/API CRUD de viagens sob usuário + SvelteKit: login, sessão, rota protegida, página Minhas viagens, criação com data/origem/destino e estados vazios. Aplicar paleta Estrada Clara e mobile-first. Abertura por URL no navegador.",
+  "result": "Login -> criar viagem -> ver viagem na lista -> recarregar e persistir.",
+  "depends_on": [
+    "S01-P01-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/auth.md",
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/trips",
+    "apps/api/drizzle",
+    "packages/shared/src/trips",
+    "apps/web/src/routes/login",
+    "apps/web/src/routes/viagens",
+    "apps/web/src/lib/auth",
+    "apps/web/src/lib/components"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm --filter @piloto/web test",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Em viewport 360px criar viagem sem rolagem horizontal.",
+    "Outro usuário não acessa a viagem por ID.",
+    "Rascunho salvo sem geocódigo, sem fingir rota calculada."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

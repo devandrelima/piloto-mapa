@@ -1,0 +1,35 @@
+{
+  "id": "S03-P02-T01",
+  "kind": "backend",
+  "instruction": "Implementar packages/optimizer: pickups antes de drops, ordem progressiva das cidades no corredor OSRM, paradas concluídas congeladas, prioridade5>1 e padrão pessoa2/carga1, entrega de carga1 no caminho se desvio/atraso <=2min, prever impossíveis; VROOM como candidato local validado por regras, fallback heurística determinística com matriz. Criar route_versions e endpoints optimize/order com versionamento. Testar com fixtures Mossoró -> intermediária -> Currais Novos e casos adversos.",
+  "result": "Algoritmo produz rota válida ou erro estruturado, com km/duração e justificativas observáveis.",
+  "depends_on": [
+    "S03-P01-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/rotas.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/dados-e-api.md"
+  ],
+  "writes": [
+    "packages/optimizer/src",
+    "packages/optimizer/tests",
+    "apps/api/src/modules/routing",
+    "apps/api/drizzle",
+    "apps/api/tests/optimizer"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/optimizer test",
+    "pnpm --filter @piloto/api test",
+    "pnpm test:coverage"
+  ],
+  "acceptance": [
+    "Nunca retorna dropoff antes do pickup nem retrocesso depois de cidade concluída.",
+    "Carga prioridade5 vence pessoa2 na cidade quando viável; carga1 no caminho pode ser entregue antes.",
+    "Caso inviável recusa com aviso claro; alteração de prioridade invalida versão."
+  ],
+  "context_budget_tokens": 8000
+}

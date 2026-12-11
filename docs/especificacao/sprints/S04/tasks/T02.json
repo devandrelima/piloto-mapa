@@ -1,0 +1,37 @@
+{
+  "id": "S04-P02-T02",
+  "kind": "interface",
+  "instruction": "Revisar modo viagem com rede 3G lenta/offline, GPS negado, sem tiles, teclado e 320px; corrigir UX/performance com map lazy e lista fallback. Configurar E2E de reconexão/conflicto e documentação de limitações do navegador (sem background guarantee).",
+  "result": "Operador consegue completar fluxo em celular realista com conexão instável e feedback inequívoco.",
+  "depends_on": [
+    "S04-P02-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/navegacao.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/offline-e-operacao.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/web/src/routes/viagens/[id]/navegar",
+    "apps/web/src/lib/components/navigation",
+    "apps/web/tests/e2e/offline.spec.ts",
+    "docs/operacao-modo-viagem.md"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e",
+    "pnpm build"
+  ],
+  "acceptance": [
+    "Nenhuma ação crítica fica inacessível em 320px.",
+    "Sem tiles GPS/lista e fila continuam funcionais; status local/remoto distinguíveis.",
+    "Testes E2E cobrem offline -> reconexão e replay idempotente."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

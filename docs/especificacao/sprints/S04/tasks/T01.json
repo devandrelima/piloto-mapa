@@ -1,0 +1,39 @@
+{
+  "id": "S04-P02-T01",
+  "kind": "interface",
+  "instruction": "Criar armazenamento IndexedDB/Dexie somente da viagem baixada, lista e versão da rota; service worker opcional para shell sem exigir instalação; fila de eventos stop com event_id e ACK idempotente, limpeza no logout e expiração; reconciliar versão no reconnect e notificar conflito; não sincronizar sem sessão remota válida.",
+  "result": "Modo viagem mantém dados pré-carregados e registra paradas sem Internet, reenvia ao reconectar com segurança.",
+  "depends_on": [
+    "S04-P01-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/navegacao.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/offline-e-operacao.md",
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/web/src/lib/offline",
+    "apps/web/src/lib/auth",
+    "apps/web/src/service-worker.ts",
+    "apps/web/tests/offline",
+    "apps/api/src/modules/stops"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/web test",
+    "pnpm --filter @piloto/api test",
+    "pnpm test:e2e"
+  ],
+  "acceptance": [
+    "Ao desligar rede, lista sincronizada permanece acessível com hora última sincronização.",
+    "Evento pendente não aparece como confirmado pelo servidor e é enviado uma vez após reconexão.",
+    "Logout remove cache privado; conflitos não apagam evento silenciosamente."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

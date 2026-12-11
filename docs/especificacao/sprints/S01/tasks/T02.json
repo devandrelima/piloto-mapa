@@ -1,0 +1,40 @@
+{
+  "id": "S01-P02-T02",
+  "kind": "interface",
+  "instruction": "Implementar pessoa com nome completo, pickup/dropoff com cidade/UF e endereço em texto, prioridade2/preço8000 default; schema Zod/backend e formulário dentro da viagem. Adicionar teste E2E login + criar viagem + pessoa e volta à listagem. Não exigir coordenadas para salvar rascunho.",
+  "result": "Primeiro fluxo de valor ponta a ponta completo e demonstrável após refresh.",
+  "depends_on": [
+    "S01-P02-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/items",
+    "apps/api/drizzle",
+    "packages/shared/src/items",
+    "apps/web/src/routes/viagens",
+    "apps/web/tests/e2e/primeira-viagem.spec.ts"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e",
+    "pnpm build"
+  ],
+  "acceptance": [
+    "Pessoa salva com nome e ambos locais; após refresh permanece.",
+    "Pedido sem nome/local retorna erro visível no formulário.",
+    "Usuário só vê seu próprio passageiro; valor 8000 centavos e prioridade 2 no servidor."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

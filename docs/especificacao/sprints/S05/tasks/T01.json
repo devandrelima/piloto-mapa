@@ -1,0 +1,35 @@
+{
+  "id": "S05-P02-T01",
+  "kind": "infra",
+  "instruction": "Criar documentação deploy VPS e compose para front, API, Postgres, routing profile OSRM/VROOM, geocode env, HTTPS/proxy, backup/restore, migrações, saúde, logs PII e rollback. Incluir comando/seed de usuário sem senha no Git, checklist dos serviços e instrução de baixar/preparar dados OSM externamente.",
+  "result": "Piloto pode ser reproduzido localmente e implantado com parâmetros seguros, sem depender de serviços demo em produção.",
+  "depends_on": [
+    "S05-P01-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/auth.md",
+    "docs/especificacao/memoria/rotas.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/offline-e-operacao.md",
+    "docs/especificacao/contratos/dados-e-api.md"
+  ],
+  "writes": [
+    "infra",
+    "docker-compose.yml",
+    "docs/operacao.md",
+    ".env.example",
+    ".github/workflows/ci.yml"
+  ],
+  "tests": [
+    "pnpm check",
+    "pnpm build",
+    "pnpm test"
+  ],
+  "acceptance": [
+    "Comandos documentam subir DB/API/web e routing profile opcional.",
+    "Sem credenciais hardcoded e sem banco aberto publicamente.",
+    "Checklist explica 503 de roteirização, backup e recuperação."
+  ],
+  "context_budget_tokens": 8000
+}

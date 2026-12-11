@@ -1,0 +1,39 @@
+{
+  "id": "S02-P02-T02",
+  "kind": "interface",
+  "instruction": "Somar estimativas no backend em centavos com exclusão de itens cancelados, exibir total da viagem na listagem/detalhe. Campos custo/lucro indicam 'Não informado' (não zero) enquanto despesas não declaradas. Fazer testes com centavos, alteração de preço e cancelamento.",
+  "result": "Lista mostra ganho estimado correto para combinação de pessoas/cargas, ainda sem módulo de gastos.",
+  "depends_on": [
+    "S02-P02-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/viagens.md",
+    "docs/especificacao/memoria/financeiro.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/trips",
+    "apps/api/tests/summary",
+    "apps/web/src/routes/viagens",
+    "apps/web/src/lib/components/financial"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e"
+  ],
+  "acceptance": [
+    "2 pessoas R$80 + 1 carga R$80 -> bruto R$240.",
+    "Preço individual alterado reflete na soma, sem usar float.",
+    "Custo e lucro não informados não são exibidos como zero."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Inventariar skills realmente disponíveis; usar frontend-design (Anthropic) e web-design-guidelines (Vercel) se instaladas; fallback: contratos/design.md, WCAG e revisão manual, sem alegar skill não instalada.",
+    "review": "Revisar visual real ou screenshots 320/375/430/768/1280px, contraste e foco, toque >=44px, sem overflow, estados carregando/vazio/erro/offline e mapa com lista equivalente; registrar limitações."
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "2.0",
+  "product": "Piloto Mapa — Gestor Inteligente de Viagens",
+  "human_gate": true,
+  "coverage_min": 80,
+  "full_suite_every": 3,
+  "global_context": [
+    "docs/especificacao/memoria/global.md"
+  ],
+  "sprints": [
+    {
+      "id": "S01",
+      "title": "Login, viagens e primeira pessoa",
+      "delivery": "Com login seguro, usuário cria uma viagem, cadastra pessoa, recarrega e a encontra persistida.",
+      "demo_command": "docker compose up -d db && pnpm db:migrate && pnpm dev",
+      "regression_tests": [
+        "pnpm test",
+        "pnpm check",
+        "pnpm build",
+        "pnpm test:e2e"
+      ],
+      "risk": "medium",
+      "requires_full_suite": true,
+      "prompts": [
+        {
+          "id": "P01",
+          "map": "sprints/S01/P01.md",
+          "tasks": [
+            "sprints/S01/tasks/T01.json",
+            "sprints/S01/tasks/T02.json"
+          ]
+        },
+        {
+          "id": "P02",
+          "map": "sprints/S01/P02.md",
+          "tasks": [
+            "sprints/S01/tasks/T01.json",
+            "sprints/S01/tasks/T02.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Encomendas, prioridades, valores e favoritos",
+      "delivery": "Viagem suporta pessoas e cargas, preços/prioridades editáveis, seleção de clientes frequentes e ganho bruto estimado.",
+      "demo_command": "docker compose up -d db && pnpm db:migrate && pnpm dev",
+      "regression_tests": [
+        "pnpm test",
+        "pnpm check",
+        "pnpm build",
+        "pnpm test:e2e"
+      ],
+      "risk": "medium",
+      "requires_full_suite": false,
+      "prompts": [
+        {
+          "id": "P01",
+          "map": "sprints/S02/P01.md",
+          "tasks": [
+            "sprints/S02/tasks/T01.json",
+            "sprints/S02/tasks/T02.json"
+          ]
+        },
+        {
+          "id": "P02",
+          "map": "sprints/S02/P02.md",
+          "tasks": [
+            "sprints/S02/tasks/T01.json",
+            "sprints/S02/tasks/T02.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Rotas reais e otimização por cidade",
+      "delivery": "A partir de endereços resolvidos, calcular geometria/quilometragem por estrada e sequência por cidade/prioridade; operador visualiza, corrige e reordena.",
+      "demo_command": "docker compose up -d db && pnpm db:migrate && pnpm dev",
+      "regression_tests": [
+        "pnpm test",
+        "pnpm check",
+        "pnpm build",
+        "pnpm test:e2e"
+      ],
+      "risk": "high",
+      "requires_full_suite": true,
+      "prompts": [
+        {
+          "id": "P01",
+          "map": "sprints/S03/P01.md",
+          "tasks": [
+            "sprints/S03/tasks/T01.json",
+            "sprints/S03/tasks/T02.json"
+          ]
+        },
+        {
+          "id": "P02",
+          "map": "sprints/S03/P02.md",
+          "tasks": [
+            "sprints/S03/tasks/T01.json",
+            "sprints/S03/tasks/T02.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Navegação ao vivo e resiliência à internet fraca",
+      "delivery": "Em navegador aberto, GPS move o carrinho, indica para onde ir, registra paradas e continua com lista/eventos pendentes sem conexão.",
+      "demo_command": "docker compose up -d db && pnpm db:migrate && pnpm dev",
+      "regression_tests": [
+        "pnpm test",
+        "pnpm check",
+        "pnpm build",
+        "pnpm test:e2e"
+      ],
+      "risk": "high",
+      "requires_full_suite": true,
+      "prompts": [
+        {
+          "id": "P01",
+          "map": "sprints/S04/P01.md",
+          "tasks": [
+            "sprints/S04/tasks/T01.json",
+            "sprints/S04/tasks/T02.json"
+          ]
+        },
+        {
+          "id": "P02",
+          "map": "sprints/S04/P02.md",
+          "tasks": [
+            "sprints/S04/tasks/T01.json",
+            "sprints/S04/tasks/T02.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Conclusão, despesas e entrega verificável",
+      "delivery": "Finalizar viagem com gastos opcionais, painel apresenta lucro estimado/indisponível, guia de deploy e regressão completa.",
+      "demo_command": "docker compose up -d db && pnpm db:migrate && pnpm dev",
+      "regression_tests": [
+        "pnpm test",
+        "pnpm check",
+        "pnpm build",
+        "pnpm test:e2e"
+      ],
+      "risk": "medium",
+      "requires_full_suite": true,
+      "prompts": [
+        {
+          "id": "P01",
+          "map": "sprints/S05/P01.md",
+          "tasks": [
+            "sprints/S05/tasks/T01.json",
+            "sprints/S05/tasks/T02.json"
+          ]
+        },
+        {
+          "id": "P02",
+          "map": "sprints/S05/P02.md",
+          "tasks": [
+            "sprints/S05/tasks/T01.json",
+            "sprints/S05/tasks/T02.json"
+          ]
+        }
+      ]
+    }
+  ]
+}
