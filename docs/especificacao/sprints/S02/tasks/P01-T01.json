@@ -1,0 +1,32 @@
+{
+  "id": "S02-P01-T01",
+  "kind": "backend",
+  "instruction": "Implementar encomenda com título, descrição, pegar/deixar, default preço 8000 e prioridade 1; prioridades 1..5 e preços editáveis individuais; pessoa permanece prioridade 2; Zod, migrações, ownership e testes.",
+  "result": "CRUD de carga e pessoas consistente.",
+  "depends_on": [
+    "S01-P02-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/dados-e-api.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/items",
+    "apps/api/drizzle",
+    "packages/shared/src/items",
+    "apps/api/tests/items"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Encomenda prioridade1/preço8000; pessoa2/8000.",
+    "Urgência5 não altera outros itens.",
+    "Valor negativo e prioridade inválida rejeitados."
+  ],
+  "context_budget_tokens": 8000
+}

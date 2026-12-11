@@ -1,0 +1,35 @@
+{
+  "id": "S03-P01-T02",
+  "kind": "backend",
+  "instruction": "Implementar adapters OSRM route/table e VROOM, Docker Compose profile routing, timeout/cache/rate limit, fixtures determinísticos mock só tests/demo rotulada. Modo real sem motor retorna 503 sem fingir geometria rodoviária. Extrato OSM fora Git.",
+  "result": "Serviço de roteamento e geometria por estrada com falha segura.",
+  "depends_on": [
+    "S03-P01-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/rotas.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/offline-e-operacao.md",
+    "docs/especificacao/contratos/dados-e-api.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/routing/providers",
+    "apps/api/tests/routing-providers",
+    "infra/routing",
+    "docker-compose.yml",
+    ".env.example",
+    "packages/shared/src/routing"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Sem motor em modo real retorna 503.",
+    "Mock não aparece como rota real.",
+    "Sem segredo nem mapa pesado no Git."
+  ],
+  "context_budget_tokens": 8000
+}

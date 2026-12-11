@@ -1,0 +1,36 @@
+{
+  "id": "S01-P01-T01",
+  "kind": "infra",
+  "instruction": "Criar monorepo pnpm SvelteKit TS Tailwind web, Fastify TS API, packages/shared Zod e packages/optimizer, Docker Compose db, .env.example, scripts dev/test/test:coverage/check/lint/build/db:migrate, página e endpoint /health. Sem segredos hardcoded.",
+  "result": "Web e API iniciam com pnpm dev, scripts completos e teste mínimo.",
+  "depends_on": [],
+  "context": [
+    "docs/especificacao/memoria/auth.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/offline-e-operacao.md"
+  ],
+  "writes": [
+    "package.json",
+    "pnpm-workspace.yaml",
+    "apps/web",
+    "apps/api",
+    "packages/shared",
+    "packages/optimizer",
+    "docker-compose.yml",
+    ".env.example",
+    "pnpm-lock.yaml"
+  ],
+  "tests": [
+    "pnpm check",
+    "pnpm test",
+    "pnpm build"
+  ],
+  "acceptance": [
+    "pnpm dev disponibiliza web e health.",
+    "pnpm test/check/build executam sem ignorar erros.",
+    "Nenhuma credencial real no git."
+  ],
+  "context_budget_tokens": 8000
+}

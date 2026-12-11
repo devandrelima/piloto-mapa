@@ -1,0 +1,33 @@
+{
+  "id": "S05-P01-T01",
+  "kind": "backend",
+  "instruction": "Adicionar expenses, /finish e /summary com categorias, custo nulo enquanto não informado, opção explícita sem gastos, ganho soma preços não cancelados, lucro estimado em centavos, transição segura e testes.",
+  "result": "Fechamento com gasto opcional correto.",
+  "depends_on": [
+    "S04-P02-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/financeiro.md",
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/dados-e-api.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/expenses",
+    "apps/api/src/modules/trips",
+    "apps/api/drizzle",
+    "apps/api/tests/finance"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm test:coverage"
+  ],
+  "acceptance": [
+    "3 itens a R$80 -> bruto240.",
+    "Gastos90 -> lucro150; omitido null; zero declarado 0.",
+    "Sem processamento de cobrança."
+  ],
+  "context_budget_tokens": 8000
+}

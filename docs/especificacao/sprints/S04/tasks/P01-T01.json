@@ -1,0 +1,39 @@
+{
+  "id": "S04-P01-T01",
+  "kind": "interface",
+  "instruction": "Mapa Modo Viagem Leaflet com watchPosition em HTTPS e consentimento, mover carrinho de acordo com posição real, rota, heading confiável, próxima parada e distância restante; tratar sem GPS e stale, sem background tracking.",
+  "result": "Mapa e lista guiam operador com aba aberta.",
+  "depends_on": [
+    "S03-P02-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/navegacao.md",
+    "docs/especificacao/memoria/rotas.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/offline-e-operacao.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/web/src/routes/viagens/[id]/navegar",
+    "apps/web/src/lib/map/gps",
+    "apps/web/src/lib/components/navigation",
+    "apps/web/tests/gps"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Sem permissão GPS mostra lista utilizável.",
+    "Marcador só acompanha posição real.",
+    "Próxima parada disponível independentemente de mapa."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Verificar skills instaladas; frontend-design Anthropic e web-design-guidelines Vercel se disponíveis; fallback contrato de design e revisão manual.",
+    "review": "Revisão visual e teclado 320/375/430/768/1280px, WCAG AA, foco, estados vazio/loading/erro/offline e alternativa textual ao mapa; registrar evidências."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "S01-P01-T02",
+  "kind": "backend",
+  "instruction": "Criar migração users/sessions, seed seguro por BOOTSTRAP_USERNAME e BOOTSTRAP_PASSWORD, Argon2id, cookies opacos HttpOnly Secure SameSite=Lax, CSRF/origin, rate limit, /auth/me e logout, testes negativos/IDOR.",
+  "result": "Autenticação funcional e protegida.",
+  "depends_on": [
+    "S01-P01-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/auth.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/dados-e-api.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/auth",
+    "apps/api/src/db",
+    "apps/api/drizzle",
+    "apps/api/src/plugins/auth",
+    "apps/api/tests/auth"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Sem seed não cria senha pública.",
+    "Login/logout revoga corretamente.",
+    "CSRF, IDOR e rate limit testados."
+  ],
+  "context_budget_tokens": 8000
+}

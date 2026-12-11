@@ -26,8 +26,8 @@
           "id": "P01",
           "map": "sprints/S01/P01.md",
           "tasks": [
-            "sprints/S01/tasks/T01.json",
-            "sprints/S01/tasks/T02.json"
+            "sprints/S01/tasks/P01-T01.json",
+            "sprints/S01/tasks/P01-T02.json"
           ]
         },
         {
@@ -58,8 +58,8 @@
           "id": "P01",
           "map": "sprints/S02/P01.md",
           "tasks": [
-            "sprints/S02/tasks/T01.json",
-            "sprints/S02/tasks/T02.json"
+            "sprints/S02/tasks/P01-T01.json",
+            "sprints/S02/tasks/P01-T02.json"
           ]
         },
         {
@@ -90,8 +90,8 @@
           "id": "P01",
           "map": "sprints/S03/P01.md",
           "tasks": [
-            "sprints/S03/tasks/T01.json",
-            "sprints/S03/tasks/T02.json"
+            "sprints/S03/tasks/P01-T01.json",
+            "sprints/S03/tasks/P01-T02.json"
           ]
         },
         {
@@ -122,8 +122,8 @@
           "id": "P01",
           "map": "sprints/S04/P01.md",
           "tasks": [
-            "sprints/S04/tasks/T01.json",
-            "sprints/S04/tasks/T02.json"
+            "sprints/S04/tasks/P01-T01.json",
+            "sprints/S04/tasks/P01-T02.json"
           ]
         },
         {
@@ -154,8 +154,8 @@
           "id": "P01",
           "map": "sprints/S05/P01.md",
           "tasks": [
-            "sprints/S05/tasks/T01.json",
-            "sprints/S05/tasks/T02.json"
+            "sprints/S05/tasks/P01-T01.json",
+            "sprints/S05/tasks/P01-T02.json"
           ]
         },
         {

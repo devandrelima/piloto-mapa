@@ -1,0 +1,40 @@
+{
+  "id": "S03-P01-T01",
+  "kind": "interface",
+  "instruction": "Geocode Geoapify em backend, chave privada e cache, autocomplete e fallback ponto no mapa/coords manuais, validando lat/lon e rascunhos não roteáveis; não criar coordenadas falsas.",
+  "result": "Locais válidos para roteirização ou pendência clara.",
+  "depends_on": [
+    "S02-P02-T02"
+  ],
+  "context": [
+    "docs/especificacao/memoria/rotas.md",
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/geocoding",
+    "apps/api/tests/geocoding",
+    "apps/web/src/lib/components/locations",
+    "apps/web/src/routes/viagens",
+    "packages/shared/src/locations"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm --filter @piloto/web test",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Sem chave permite coordenadas manuais.",
+    "Coords ausentes impedem rota real, não salvar item.",
+    "Lat/lon válidos e key não enviada ao navegador."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Verificar skills instaladas; frontend-design Anthropic e web-design-guidelines Vercel se disponíveis; fallback contrato de design e revisão manual.",
+    "review": "Revisão visual e teclado 320/375/430/768/1280px, WCAG AA, foco, estados vazio/loading/erro/offline e alternativa textual ao mapa; registrar evidências."
+  }
+}

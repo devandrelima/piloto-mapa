@@ -1,0 +1,35 @@
+{
+  "id": "S02-P01-T02",
+  "kind": "interface",
+  "instruction": "Criar formulários mobile de encomenda, listagem por texto/ícones e edição de prioridade1..5 e preço por item; estado vazio, erro e ações de edição/remover, sem depender de mapa.",
+  "result": "UI permite pessoas e cargas na mesma viagem.",
+  "depends_on": [
+    "S02-P01-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/web/src/routes/viagens",
+    "apps/web/src/lib/components"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Criar duas pessoas e carga com dados persistentes.",
+    "Interface 320px sem overflow.",
+    "Prioridade visível por texto além da cor."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Verificar skills instaladas; frontend-design Anthropic e web-design-guidelines Vercel se disponíveis; fallback contrato de design e revisão manual.",
+    "review": "Revisão visual e teclado 320/375/430/768/1280px, WCAG AA, foco, estados vazio/loading/erro/offline e alternativa textual ao mapa; registrar evidências."
+  }
+}

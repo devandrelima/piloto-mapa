@@ -1,0 +1,40 @@
+{
+  "id": "S04-P01-T02",
+  "kind": "interface",
+  "instruction": "Backend e UI start/complete de paradas com UUID idempotente e precedência pickup antes de dropoff; botões iniciar/concluir e próxima parada automaticamente, preservar concluídas após reotimização.",
+  "result": "Fluxo iniciar viagem, concluir e avançar funcionando.",
+  "depends_on": [
+    "S04-P01-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/navegacao.md",
+    "docs/especificacao/memoria/viagens.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/dados-e-api.md",
+    "docs/especificacao/contratos/rotas.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/api/src/modules/stops",
+    "apps/api/src/modules/trips",
+    "apps/api/tests/stops",
+    "apps/web/src/routes/viagens/[id]/navegar",
+    "apps/web/src/lib/components/navigation"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/api test",
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e"
+  ],
+  "acceptance": [
+    "Dropoff sem pickup rejeitado.",
+    "Idempotency key repetida sem duplicar.",
+    "Concluir exige ação explícita."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Verificar skills instaladas; frontend-design Anthropic e web-design-guidelines Vercel se disponíveis; fallback contrato de design e revisão manual.",
+    "review": "Revisão visual e teclado 320/375/430/768/1280px, WCAG AA, foco, estados vazio/loading/erro/offline e alternativa textual ao mapa; registrar evidências."
+  }
+}

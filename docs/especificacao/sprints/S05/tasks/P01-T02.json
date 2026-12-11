@@ -1,0 +1,37 @@
+{
+  "id": "S05-P01-T02",
+  "kind": "interface",
+  "instruction": "Criar tela de concluir com despesas opcionais e botão sem gastos, resumo de R$, distância estimada e cards de lista ganho/custo/lucro com estado não informado; UI mobile readonly após conclusão.",
+  "result": "Resultados na listagem e fechamento usável no celular.",
+  "depends_on": [
+    "S05-P01-T01"
+  ],
+  "context": [
+    "docs/especificacao/memoria/financeiro.md"
+  ],
+  "reads": [
+    "docs/especificacao/contratos/produto.md",
+    "docs/especificacao/contratos/design.md"
+  ],
+  "writes": [
+    "apps/web/src/routes/viagens/[id]/resultado",
+    "apps/web/src/routes/viagens",
+    "apps/web/src/lib/components/financial",
+    "apps/web/tests/e2e/finance.spec.ts"
+  ],
+  "tests": [
+    "pnpm --filter @piloto/web test",
+    "pnpm test:e2e",
+    "pnpm check"
+  ],
+  "acceptance": [
+    "Bruto240/custo90/lucro150.",
+    "Sem despesas mostra não informado, não zero.",
+    "320px sem overflow e labels acessíveis."
+  ],
+  "context_budget_tokens": 8000,
+  "design": {
+    "skills_selection": "Verificar skills instaladas; frontend-design Anthropic e web-design-guidelines Vercel se disponíveis; fallback contrato de design e revisão manual.",
+    "review": "Revisão visual e teclado 320/375/430/768/1280px, WCAG AA, foco, estados vazio/loading/erro/offline e alternativa textual ao mapa; registrar evidências."
+  }
+}
