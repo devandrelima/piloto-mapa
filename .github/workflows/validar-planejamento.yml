@@ -1,0 +1,30 @@
+name: Validar especificacao 2.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/especificacao/**'
+      - 'ESTADO.json'
+      - 'scripts/fluxo.py'
+      - '.github/workflows/validar-planejamento.yml'
+  pull_request:
+    paths:
+      - 'docs/especificacao/**'
+      - 'ESTADO.json'
+      - 'scripts/fluxo.py'
+jobs:
+  validar-plano:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verificar estrutura de sprints, tasks e gates
+        run: python3 scripts/fluxo.py --repo . validar
+      - name: Confirmar primeira task pronta
+        run: python3 scripts/fluxo.py --repo . prontas
+      - name: Gerar contexto seletivo inicial
+        run: python3 scripts/fluxo.py --repo . contexto S01-P01-T01 --saida /tmp/contexto-inicial.md
