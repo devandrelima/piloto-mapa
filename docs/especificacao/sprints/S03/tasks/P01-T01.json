@@ -29,7 +29,7 @@
   ],
   "acceptance": [
     "Sem chave permite coordenadas manuais.",
-    "Coords ausentes impedem rota real, não salvar item.",
+    "Coordenadas ausentes impedem rota real, mas permitem salvar o item como rascunho.",
     "Lat/lon válidos e key não enviada ao navegador."
   ],
   "context_budget_tokens": 8000,
